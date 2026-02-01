@@ -1,11 +1,21 @@
+{% extends 'blank_layout.html' %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="en">
+
+
 
 <head>
     <meta charset="UTF-8">
     <title>Login / Register</title>
+
+    
+</head>
+
+
+
+<body>
+
+    {% block content %}
 
     <style>
         * {
@@ -13,21 +23,17 @@
             font-family: Arial, Helvetica, sans-serif;
         }
 
-        body {
-            margin: 0;
-            height: 100vh;
-            background: #fdeceb;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+        
 
         /* Card */
         .auth-card {
             width: 360px;
-            background: #fff;
+            background: #ecedfd;
             padding: 40px 30px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-left:600px;
+            margin-top: 150px;
+            margin-bottom: 100px;
         }
 
         /* Tabs */
@@ -47,7 +53,7 @@
         }
 
         .tab.active {
-            border-bottom: 3px solid #ff4d3d;
+            border-bottom: 3px solid #577cd2;
         }
 
         /* Forms */
@@ -70,7 +76,7 @@
         button {
             width: 100%;
             padding: 12px;
-            background: #ff4d3d;
+            background: #4187ea;
             border: none;
             color: white;
             font-size: 16px;
@@ -81,12 +87,18 @@
         button:hover {
             background: #e84335;
         }
+        .error{
+            color:red;
+            font-size: large;
+        }
+        .success{
+            color:green;
+            font-size: large;
+        }
     </style>
-</head>
+    
 
-<body>
-
-
+    
 
     <div class="auth-card">
 
@@ -94,7 +106,7 @@
 
         <div id="errorBox" class="error-box">
             {% for message in messages %}
-            <li style="color:red"> {{ message }}</li>
+            <li class="{{ message.tags }}"> {{ message }}</li>
             {% endfor %}
         </div>
         {% endif %}
@@ -131,6 +143,8 @@
 
     </div>
 
+    
+
     <script>
         function showLogin() {
             document.getElementById("loginForm").classList.add("active");
@@ -159,8 +173,9 @@
     </script>
 {% endif %}
       
-
+{% endblock %}
 
 </body>
 
-</html>
+
+

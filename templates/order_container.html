@@ -1,0 +1,49 @@
+{% load static %}
+{% load status %}
+
+<div class="container p-t-60 p-b-60" style="margin-top: 50px;">
+
+    <h3 class="mtext-111 cl2 text-center p-b-30">
+        My Orders
+    </h3>
+
+    {% if orders %}
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="wrap-table-shopping-cart">
+                <table class="table-shopping-cart">
+                    <tr class="table_head">
+                        <th class="column-1">Order ID</th>
+                        <th class="column-2">Date</th>
+                        <th class="column-3">Total</th>
+                        <th class="column-4">Status</th>
+                        
+                    </tr>
+
+                    {% for order in orders %}
+                    <tr>
+                        <td>{{ order.id }}</td>
+
+                        
+                        <td>{{ order.created_at|date:"d M Y, h:i A" }}</td>
+
+                        
+                        <td>{{ order.total_price }}</td>
+
+                        
+                        <td>{% status order.order_status %}</td>
+
+                        
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    
+    {% endif %}
+
+</div>

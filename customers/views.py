@@ -6,7 +6,7 @@ from django.contrib.auth import authenticate,login,logout
 # Create your views here.
 
 def sign_out(request):
-    logout()
+    logout(request)
     return redirect('home')
 
 
@@ -24,7 +24,7 @@ def show_account(request):
 
             user = User.objects.create_user(username=username,password=password,email=email)
 
-            customer=Customer.objects.create(user=user,address=address,phone=phone)
+            customer=Customer.objects.create(user=user,name=username,address=address,phone=phone)
 
             success_message="User successfully registered"
             messages.success(request,success_message)

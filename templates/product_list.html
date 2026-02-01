@@ -2,7 +2,9 @@
 {% load cards %}
 
 <!-- Product -->
-<section class="bg0 p-t-23 p-b-140">
+
+
+<section class="bg0 p-t-23 p-b-140" style="margin-top: 100px;">
     <div class="container">
         <div class="p-b-10">
             <h3 class="ltext-103 cl5">
@@ -16,23 +18,23 @@
                     All Products
                 </button>
 
-                <button class="stext-106 cl6 hov1 bor3 trans-04 m-r-32 m-tb-5" data-filter=".women">
+                <button class="stext-106 cl6 hov1 bor3 trans-04 m-r-32 m-tb-5">
                     Women
                 </button>
 
-                <button class="stext-106 cl6 hov1 bor3 trans-04 m-r-32 m-tb-5" data-filter=".men">
+                <button class="stext-106 cl6 hov1 bor3 trans-04 m-r-32 m-tb-5">
                     Men
                 </button>
 
-                <button class="stext-106 cl6 hov1 bor3 trans-04 m-r-32 m-tb-5" data-filter=".bag">
+                <button class="stext-106 cl6 hov1 bor3 trans-04 m-r-32 m-tb-5">
                     Bag
                 </button>
 
-                <button class="stext-106 cl6 hov1 bor3 trans-04 m-r-32 m-tb-5" data-filter=".shoes">
+                <button class="stext-106 cl6 hov1 bor3 trans-04 m-r-32 m-tb-5">
                     Shoes
                 </button>
 
-                <button class="stext-106 cl6 hov1 bor3 trans-04 m-r-32 m-tb-5" data-filter=".watches">
+                <button class="stext-106 cl6 hov1 bor3 trans-04 m-r-32 m-tb-5">
                     Watches
                 </button>
             </div>
@@ -259,7 +261,7 @@
         </div>
         {% for product_cards in product_list|cards:4 %}
         <div class="row isotope-grid">
-            
+
             {% for product in product_cards %}
             <div class="col-sm-6 col-md-4 col-lg-3 p-b-35 isotope-item women">
 
@@ -293,30 +295,49 @@
 
             </div>
             {% endfor %}
-            
+
 
         </div>
         {% endfor %}
 
-        <div class="page-btn">
-            {% if product_list.has_previous %}
-            <a href="?page={{ product_list.previous_page_number }}"><span><<</span></a>
+        <div class="pagination-container">
+            <ul class="pagination">
 
-            {% endif %}
+                {% if product_list.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ product_list.previous_page_number }}">«</a>
+                </li>
+                {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">«</span>
+                </li>
+                {% endif %}
 
-            {% for i in product_list.paginator.page_range %}
-            <a href="?page={{i}}"><span>{{i}}</span></a>
+                {% for i in product_list.paginator.page_range %}
+                {% if product_list.number == i %}
+                <li class="page-item active">
+                    <span class="page-link">{{ i }}</span>
+                </li>
+                {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                </li>
+                {% endif %}
+                {% endfor %}
 
+                {% if product_list.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ product_list.next_page_number }}">»</a>
+                </li>
+                {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">»</span>
+                </li>
+                {% endif %}
 
-
-            {% endfor %}
-            {% if product_list.has_next %}
-            <a href="?page={{ product_list.next_page_number }}"><span>>></span></a>
-
-            {% endif %}
-            
+            </ul>
         </div>
-        
+
 
         <!-- Load more 
         <div class="flex-c-m flex-w w-full p-t-45">

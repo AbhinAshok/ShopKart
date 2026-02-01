@@ -1,10 +1,19 @@
 {% extends 'blank_layout.html' %}
 
-
-
 {% block content %}
 
+<!-- Messages Section -->
+{% if messages %}
+<div class="message-container">
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
 
+<!-- Cart Content Always Show -->
 {% include 'cart_container.html' %}
 
-{% endblock content%}
+{% endblock content %}

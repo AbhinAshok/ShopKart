@@ -1,0 +1,96 @@
+{% extends "blank_layout.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+    .card {
+        border-radius: 10px;
+        background: #f8bfbf;
+        text-emphasis-color: white;
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+</style>
+
+<div class="container p-t-80 p-b-80" style="margin-top: 50px;">
+
+    <h2 class="text-center m-b-40">
+        Features
+    </h2>
+
+    <div class="row">
+
+        <!-- Feature 1 -->
+        <div class="col-md-4 m-b-30">
+            <div class="card shadow-sm p-4 text-center">
+                <img src="{% static 'images/feature-cart.png' %}" width="60" class="m-b-15" alt="">
+                <h5>Smart Cart System</h5>
+                <p>
+                    Add, update, and remove products easily with automatic price calculation.
+                </p>
+            </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="col-md-4 m-b-30">
+            <div class="card shadow-sm p-4 text-center">
+                <img src="{% static 'images/feature-order.png' %}" width="60" class="m-b-15" alt="">
+                <h5>Order Management</h5>
+                <p>
+                    Track orders, view history, and manage delivery status seamlessly.
+                </p>
+            </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="col-md-4 m-b-30">
+            <div class="card shadow-sm p-4 text-center">
+                <img src="{% static 'images/feature-auth.png' %}" width="60" class="m-b-15" alt="">
+                <h5>User Authentication</h5>
+                <p>
+                    Secure login and registration with role-based access.
+                </p>
+            </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="col-md-4 m-b-30">
+            <div class="card shadow-sm p-4 text-center">
+                <img src="{% static 'images/feature-payment.png' %}" width="60" class="m-b-15" alt="">
+                <h5>Secure Payments</h5>
+                <p>
+                    Checkout process with safe payment integration and validation.
+                </p>
+            </div>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="col-md-4 m-b-30">
+            <div class="card shadow-sm p-4 text-center">
+                <img src="{% static 'images/feature-admin.png' %}" width="60" class="m-b-15" alt="">
+                <h5>Admin Dashboard</h5>
+                <p>
+                    Manage products, users, and analytics from a centralized panel.
+                </p>
+            </div>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="col-md-4 m-b-30">
+            <div class="card shadow-sm p-4 text-center">
+                <img src="{% static 'images/feature-responsive.png' %}" width="60" class="m-b-15" alt="">
+                <h5>Responsive Design</h5>
+                <p>
+                    Optimized for mobile, tablet, and desktop devices.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

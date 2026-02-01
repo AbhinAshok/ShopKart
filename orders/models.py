@@ -18,18 +18,19 @@ class Order(models.Model):
                    (ORDER_PROCESSED,'ORDER_PROCESSED'),
                    (OREDER_CANCELED,'ORDER_CANCELED'))
     order_status=models.IntegerField(choices=STATUS_CHOICE,default=CART_STAGE)
+    total_price = models.FloatField(default=0)
     owner=models.ForeignKey(Customer,on_delete=models.SET_NULL,related_name='orders',null=True)
     delete_status=models.IntegerField(choices=DELETE_CHOICE,default=LIVE)
     created_at =models.DateTimeField(auto_now_add=True)
     updated_at=models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return self.owner
+        return "order-{}-{}-".format(self.id,self.owner.name)
     
 class OrderedItem(models.Model):
     product=models.ForeignKey(Product,on_delete=models.SET_NULL,related_name='added_carts',null=True)
     quantity=models.IntegerField(default=1)
-    owner=models.ForeignKey(Order,on_delete=models.CASCADE,related_name='ordered_items')
+    owner=models.ForeignKey(Order,on_delete=models.CASCADE,related_name='added_items')
     
 
 
