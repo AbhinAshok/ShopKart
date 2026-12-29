@@ -59,3 +59,7 @@ def contact_page(request):
     
     return render(request,'contact.html')
 
+
+def test_function(request):
+    return render(request, 'home.html')
+
